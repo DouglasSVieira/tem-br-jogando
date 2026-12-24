@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tem BR jogando?</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0d1117;color:#f0f6fc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px 16px 40px;max-width:560px;margin:0 auto;line-height:1.45}
+  header{text-align:center;padding:18px 0 8px}
+  h1{font-size:2.1rem;line-height:1.15}
+  h1 .br{color:#3fb950}
+  .sub{color:#c9d1d9;font-size:1.05rem;margin-top:10px}
+  .busca{margin:24px 0 12px}
+  input{width:100%;font-size:1.15rem;padding:18px;border-radius:14px;border:2px solid #30363d;background:#161b22;color:#f0f6fc;outline:none}
+  input:focus{border-color:#3fb950}
+  .btn{display:block;width:100%;font-size:1.2rem;font-weight:700;padding:18px;border:0;border-radius:14px;background:#238636;color:#fff;cursor:pointer;touch-action:manipulation}
+  .btn:active{background:#2ea043}
+  .btn-sec{background:#21262d;border:2px solid #30363d;color:#f0f6fc;font-weight:600}
+  h2{font-size:1.25rem;margin:30px 0 12px}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:18px;margin-bottom:14px}
+  .card h3{font-size:1.2rem;margin-bottom:6px}
+  .selo{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;background:#9e6a03;color:#fff;border-radius:999px;padding:3px 10px;vertical-align:middle;margin-left:8px}
+  .linha{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #21262d;font-size:1rem}
+  .linha span:first-child{color:#c9d1d9}
+  .ok{color:#3fb950;font-weight:700}
+  .atencao{color:#d29922;font-weight:700}
+  .nao{color:#f85149;font-weight:700}
+  .veredito{margin-top:12px;font-size:1.05rem;background:#0d1117;border-radius:12px;padding:14px}
+  .card .btn{margin-top:14px;font-size:1.05rem;padding:15px}
+  .como{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:18px;font-size:1rem;color:#c9d1d9}
+  .como p{margin-bottom:10px}
+  .como p:last-child{margin-bottom:0}
+  footer{text-align:center;color:#8b949e;font-size:.95rem;margin-top:36px}
+  footer .credito{color:#c9d1d9;font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tem <span class="br">BR</span> jogando?</h1>
+  <p class="sub">Antes de comprar um jogo online, descobre se tem brasileiro jogando: servidor no Brasil, ping, horário que lota e comunidade ativa.</p>
+</header>
+
+<div class="busca">
+  <input type="search" id="jogo" placeholder="Nome do jogo…" aria-label="Nome do jogo">
+</div>
+<button class="btn" id="buscar" type="button">Buscar jogo</button>
+<button class="btn btn-sec" id="ja-tenho" type="button" style="margin-top:12px">Já tenho o jogo — achar servidor BR</button>
+
+<section id="modo-servidor" hidden>
+<h2>Servidores BR do teu jogo</h2>
+<article class="card">
+  <h3>Servidor brasileiro do jogo</h3>
+  <div class="linha"><span>Fala PT-BR?</span><span class="ok">Sim, comunidade brasileira</span></div>
+  <div class="linha"><span>Ping médio estimado</span><span class="ok">30–50 ms</span></div>
+  <div class="linha"><span>Horário que lota (BR)</span><span>19h às 23h</span></div>
+  <div class="linha"><span>Como entrar</span><span>Pelo menu do jogo</span></div>
+  <button class="btn" type="button" data-acao="oficial">Ver na página oficial</button>
+</article>
+<article class="card">
+  <h3>Servidor internacional</h3>
+  <div class="linha"><span>Fala PT-BR?</span><span class="atencao">Pouco, maioria inglês</span></div>
+  <div class="linha"><span>Ping médio estimado</span><span class="nao">140+ ms</span></div>
+  <div class="linha"><span>Horário que lota (BR)</span><span class="atencao">Madrugada</span></div>
+  <div class="linha"><span>Como entrar</span><span>Lista de servidores do jogo</span></div>
+  <button class="btn btn-sec" type="button" data-acao="oficial">Ver na página oficial</button>
+</article>
+</section>
+
+<h2 id="titulo-lista">Jogos conferidos</h2>
+<div id="lista"></div>
+<p id="sem-resultado" hidden style="background:#161b22;border:1px solid #30363d;border-radius:16px;padding:18px">Ainda não conferimos esse jogo. Toca em <strong>Pedir um jogo</strong> que a gente confere — sem achismo.</p>
+
+<h2>Como funciona</h2>
+<div class="como">
+  <p>🔎 Tu procura o jogo antes de comprar.</p>
+  <p>🇧🇷 A gente responde direto: tem servidor no Brasil, o ping, que horas lota e se tem comunidade brasileira ativa.</p>
+  <p>🤝 Os dados são conferidos e a comunidade ajuda relatando como está o jogo. Sem achismo: se ainda não sabemos, aparece “conferindo”.</p>
+</div>
+
+<button class="btn" id="pedir" type="button" style="margin-top:22px">Pedir um jogo</button>
+
+<footer>
+  <p class="credito">Criado por DouglasSVieira</p>
+  <p>© 2026 DouglasSVieira — não copiar, revender ou repassar sem autorização</p>
+</footer>
+
+<script>
+// Ajudante automatizado (igual ao Tem PT-BR?): catálogo cresce sozinho.
+// Trocar pela URL real do Worker depois do deploy na Cloudflare.
+var AJUDANTE="https://tem-br-jogando-ajudante.cavalhero608.workers.dev";
+var JOGOS=[
+{nome:"League of Legends",servidor:"Sim, no Brasil",ping:"Menos de 60 ms",pico:"Noite, perto das 21h",comunidade:"Sim, Discord BR grande",solo:"Não, é em time",veredito:"✅ Vale jogar online: servidor BR e comunidade enorme.",alerta:false,link:"https://www.leagueoflegends.com/pt-br/"},
+{nome:"Valorant",servidor:"Sim, São Paulo",ping:"Menos de 40 ms",pico:"Conferindo",comunidade:"Sim, comunidade BR enorme",solo:"Não, é em time",veredito:"✅ Vale jogar online: servidor em São Paulo.",alerta:false,link:"https://playvalorant.com/pt-br/"},
+{nome:"Counter-Strike 2",servidor:"Sim, São Paulo",ping:"7 a 40 ms",pico:"Conferindo",comunidade:"Sim, muito brasileiro",solo:"Dá pra treinar sozinho",veredito:"✅ Vale jogar online: servidor BR da Valve.",alerta:false,link:"https://www.counter-strike.net/pt-br"},
+{nome:"Fortnite",servidor:"Sim, São Paulo",ping:"8 a 45 ms (varia por região)",pico:"19h às 23h",comunidade:"Sim, com torneio oficial BR",solo:"Sim, tem modo solo",veredito:"✅ Vale jogar online: servidor BR e lota à noite.",alerta:false,link:"https://www.fortnite.com/?lang=pt-BR"},
+{nome:"Free Fire",servidor:"Sim, São Paulo e Nordeste",ping:"20 a 60 ms",pico:"20h às 23h",comunidade:"Sim, uma das maiores do mundo",solo:"Sim, tem modo solo",veredito:"✅ Vale jogar online: região Brasil própria.",alerta:false,link:"https://ff.garena.com/pt/"},
+{nome:"Roblox",servidor:"Parcial, São Paulo",ping:"Varia, nem toda partida cai no BR",pico:"Conferindo",comunidade:"Sim, comunidade BR gigante",solo:"Sim, depende do jogo dentro dele",veredito:"⚠️ Cuidado: nem toda partida roda no servidor BR, o ping pode subir.",alerta:true,link:"https://www.roblox.com/pt"},
+{nome:"GTA RP (FiveM)",servidor:"Sim, servidores da comunidade BR",ping:"Depende da cidade escolhida",pico:"Noite, 20h à 1h",comunidade:"Sim, Discords grandes",solo:"Não, é roleplay com outros",veredito:"✅ Vale jogar online: cidades BR lotadas à noite.",alerta:false,link:"https://fivem.net/"},
+{nome:"Tibia",servidor:"Sim, América do Sul (São Paulo)",ping:"10 a 25 ms",pico:"19h às 23h",comunidade:"Sim, BR enorme há décadas",solo:"Dá pra jogar sozinho",veredito:"✅ Vale jogar online: mundos locais e ping baixo.",alerta:false,link:"https://www.tibia.com/news/?lang=pt"},
+{nome:"Apex Legends",servidor:"Sim, São Paulo",ping:"32 a 60 ms",pico:"Conferindo",comunidade:"Sim, comunidade BR ativa",solo:"Não, é em esquadrão",veredito:"⚠️ Cuidado: alguns modos uniram a fila Brasil com os EUA, ping maior nesses modos.",alerta:true,link:"https://www.ea.com/pt-br/games/apex-legends"},
+{nome:"Rocket League",servidor:"Sim, América do Sul (São Paulo)",ping:"Conferindo",pico:"Conferindo",comunidade:"Sim, comunidade BR presente",solo:"Dá pra treinar sozinho",veredito:"✅ Vale jogar online: região sul-americana própria.",alerta:false,link:"https://www.rocketleague.com/pt-br"}
+];
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function card(j){
+ return '<article class="card"><h3>'+j.nome+'</h3>'+
+ '<div class="linha"><span>Servidor no Brasil</span><span class="'+(j.alerta?'atencao':'ok')+'">'+j.servidor+'</span></div>'+
+ '<div class="linha"><span>Ping estimado</span><span>'+j.ping+'</span></div>'+
+ '<div class="linha"><span>Horário que lota (BR)</span><span>'+j.pico+'</span></div>'+
+ '<div class="linha"><span>Comunidade BR ativa</span><span class="ok">'+j.comunidade+'</span></div>'+
+ '<div class="linha"><span>Dá pra jogar sozinho?</span><span>'+j.solo+'</span></div>'+
+ '<p class="veredito">'+j.veredito+'</p>'+
+ '<a class="btn btn-sec" style="text-decoration:none;text-align:center" href="'+j.link+'" target="_blank" rel="noopener">Ver na página oficial</a></article>';
+}
+function mostrar(lista){
+ document.getElementById('lista').innerHTML=lista.map(card).join('');
+ document.getElementById('sem-resultado').hidden=lista.length>0;
+}
+mostrar(JOGOS);
+// Carrega o catálogo vivo do ajudante; se estiver fora do ar, ficam os
+// 10 jogos embutidos acima (reserva offline).
+fetch(AJUDANTE+"/jogos").then(function(r){return r.json()}).then(function(d){
+ var aprovados=(d.jogos||[]).filter(function(j){return j.status==="aprovado"});
+ if(aprovados.length){JOGOS=aprovados;mostrar(JOGOS);}
+}).catch(function(){});
+function buscar(){
+ var q=norm(document.getElementById('jogo').value.trim());
+ if(!q){mostrar(JOGOS);document.getElementById('titulo-lista').textContent='Jogos conferidos';return;}
+ var r=JOGOS.filter(function(j){return norm(j.nome).indexOf(q)>=0});
+ mostrar(r);
+ document.getElementById('titulo-lista').textContent=r.length?'Resultado da busca':'Nenhum jogo conferido com esse nome';
+ document.getElementById('titulo-lista').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('buscar').addEventListener('click',buscar);
+document.getElementById('jogo').addEventListener('input',buscar);
+document.getElementById('jogo').addEventListener('keydown',function(e){if(e.key==='Enter')buscar()});
+document.getElementById('ja-tenho').addEventListener('click',function(){
+ var sec=document.getElementById('modo-servidor');sec.hidden=!sec.hidden;
+ if(!sec.hidden)sec.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('pedir').addEventListener('click',function(){
+ var nome=document.getElementById('jogo').value.trim();
+ if(!nome){alert('Escreve o nome do jogo na busca e toca aqui de novo 🙂');return;}
+ // Pedido entra na fila do ajudante como "conferindo" e cresce o catálogo.
+ fetch(AJUDANTE+"/pedir",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({nome:nome})})
+  .then(function(r){return r.json()}).then(function(d){
+   if(d.erro){alert(d.erro);return;}
+   alert(d.jogo&&d.jogo.status==="aprovado"
+     ? nome+' já está conferido aqui em cima 🙂'
+     : 'Pedido anotado: '+nome+'. Entrou como "conferindo" — o ajudante pesquisa e, depois de aprovado, aparece aqui.');
+  }).catch(function(){alert('Pedido anotado: '+nome+'. A gente confere e adiciona.');});
+});
+</script>
+</body>
+</html>
