@@ -1,0 +1,32 @@
+TEM BR JOGANDO? — LIGAR O AJUDANTE NA CLOUDFLARE (passo a passo curto)
+Criado por DouglasSVieira — © 2026 DouglasSVieira, não copiar, revender ou repassar sem autorização
+
+O site já funciona sem o ajudante (catálogo embutido). O ajudante serve pra:
+pedido de jogo entrar na fila, pesquisador conferir na Steam e tu aprovar
+no painel antes de aparecer pro público. É um ajudante SÓ desta ferramenta,
+separado do Tem PT-BR?.
+
+1. Entra em dash.cloudflare.com com a tua conta.
+2. Workers & Pages → Create → Create Worker.
+   Nome EXATO: tem-br-jogando-ajudante → Deploy (cria com o código de exemplo).
+3. Storage & Databases → D1 SQL Database → Create database.
+   Nome: tem-br-jogando-db → Create.
+4. Volta no Worker tem-br-jogando-ajudante → Settings → Bindings → Add →
+   D1 database. Variable name: DB → escolhe tem-br-jogando-db → Save/Deploy.
+5. Settings → Variables and Secrets → Add → Secret.
+   Nome: ADMIN_KEY → valor: uma senha longa só tua (não manda pra ninguém,
+   nem pro Chiclete) → Save/Deploy.
+6. Edit code: apaga tudo, cola o arquivo worker/tem-br-jogando-ajudante.js
+   inteiro (do repo) → Deploy.
+7. Settings → Triggers → Cron Triggers → Add → 0 */6 * * * (a cada 6 horas,
+   é o pesquisador conferindo a fila) → Add.
+8. Testa: abre https://tem-br-jogando-ajudante.cavalhero608.workers.dev/
+   (se o teu subdomínio for outro, me manda a URL que eu troco no site).
+   Tem que responder {"ferramenta":"Tem BR jogando?",...}.
+9. Painel: mesma URL + /painel → entra com a ADMIN_KEY → aprova/recusa
+   com os botões. Errar a senha 5 vezes trava por 15 minutos.
+
+Segurança já no código: CORS só pro site oficial
+(https://douglassvieira.github.io), anti-spam 5 pedidos/hora por pessoa
+(IP guardado só como hash), público nunca vê dado aguardando aprovação,
+ping nunca inventado (sem prova = "Conferindo").
